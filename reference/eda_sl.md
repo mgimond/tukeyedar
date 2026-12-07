@@ -19,6 +19,11 @@ eda_sl(
   jitter = 0.01,
   robust = TRUE,
   loess.d = list(family = "symmetric", degree = 1, span = 1),
+  nsim = 0,
+  sim.alpha = 0.5,
+  sim.col = "grey",
+  sim.pch = 16,
+  sim.type = "lines",
   label = TRUE,
   label.col = "lightsalmon",
   xlab = NULL,
@@ -86,6 +91,32 @@ eda_sl(
 
   Arguments passed to the internal loess function. Applies only to the
   bivariate model s-l plots and the spread-level plot.
+
+- nsim:
+
+  Integer. Number of random residual permutations to generate for
+  constructing an empirical reference envelope (default is `0`, which
+  turns off simulation). Supported for univariate data inputs
+  (`type = "location"` and `type = "level"`).
+
+- sim.alpha:
+
+  Transparency setting (`0` to `1`, default is `0.5`) allowing
+  overlapping simulation runs to form a dense reference band.
+
+- sim.col:
+
+  Color of the simulated reference envelope (default is `"grey"`).
+
+- sim.pch:
+
+  Plotting symbol used when `sim.type = "points"` (default is `16`).
+
+- sim.type:
+
+  Format of the simulation display—either `"lines"` (default) or
+  `"points"`. Note that when `type = "level"`, `sim.type` is
+  automatically set to `"lines"`.
 
 - label:
 
@@ -328,6 +359,32 @@ computed as follows:
   \\\\ spread = \sqrt{\|residuals\|}\\  
   \\\\ dependence = x\\ variable\\
 
+To assess whether observed differences in group spreads (or an apparent
+trend in a spread-level plot) reflect genuine scale dependence
+(heteroscedasticity) rather than natural sampling noise, `eda_sl()`
+includes an optional permutation simulation routine triggered by setting
+`nsim > 0` (supported for univariate data).
+
+Rather than shuffling factor labels (which would artificially collapse
+group medians toward the grand median) the simulation holds observed
+group locations fixed on the x-axis and randomly permutes the centered
+residuals across all observations under the benchmark of equal variance
+(homoscedasticity).
+
+When `type = "location"`, group median spreads
+(\\\sqrt{\|\text{residuals}\|}\\) are recomputed from the shuffled
+residuals across each iteration. This renders a visual reference
+envelope (spaghetti lines when `sim.type = "lines"`) across the full
+location spectrum. If the observed red summary line sits comfortably
+within the simulation cloud, group spread differences are consistent
+with random variation.
+
+When `type = "level"`, the log(spread) versus log(location) regression
+line is refitted across each permutation iteration. This builds a visual
+slope envelope demonstrating how much slope variation occurs naturally
+under homoscedasticity. This provides a visual benchmark before
+selecting a power transformation (\\p = 1 - b\\).
+
 ## References
 
 - Understanding Robust and Exploratory Data Analysis, Hoaglin, David C.,
@@ -352,6 +409,11 @@ eda_sl(cars, MPG.city, Type, ylab = expression(sqrt(abs(residuals))) )
 # power transformation that can stabilize spread across fitted values
 # following power = 1 - slope
 eda_sl(cars, MPG.city, Type, type = "level")
+#>        int Location^1 
+#>  -8.009091   2.969832 
+
+# Spread-level plot with a 100-run permutation line envelope
+eda_sl(cars, MPG.city, Type, type = "level", nsim=100)
 
 #>        int Location^1 
 #>  -8.009091   2.969832 
@@ -360,8 +422,12 @@ eda_sl(cars, MPG.city, Type, type = "level")
 # power is 1 - 3 = -2. We can apply a power transformation within the
 # function via the p argument. By default, a Box-Cox transformation method
 # is adopted.
-eda_sl(cars, MPG.city, Type, p = -2)
+# The resulting s-l plot shows a slope that is more representative of naturally
+# occurring variability under homoscedasticity.
+eda_sl(cars, MPG.city, Type, type = "level", p=-2, nsim=100)
 
+#>        int Location^1 
+#>   92.58405  144.68434 
 
 # Spread-location plot can also be generated from residuals of a linear model
 M1 <- lm(mpg ~ hp, mtcars)

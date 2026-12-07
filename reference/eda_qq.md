@@ -17,6 +17,11 @@ eda_qq(
   base = exp(1),
   fx = NULL,
   fy = NULL,
+  nsim = 0,
+  sim.alpha = 0.2,
+  sim.col = "coral",
+  sim.pch = 16,
+  sim.type = "points",
   show.par = TRUE,
   grey = 0.6,
   pch = 21,
@@ -96,6 +101,37 @@ eda_qq(
   Formula to apply to y variable before pairing up with x. This is
   computed after any transformation is applied to the y variable.
 
+- nsim:
+
+  Integer. Number of random permutations (shuffles) to generate for
+  constructing a null reference distribution cloud. Default is `0` (no
+  simulation). When `nsim > 0`, observations from both batches are
+  pooled and randomly reallocated into two synthetic groups of original
+  size to visually represent sampling variability under the null
+  hypothesis of equal distributions.
+
+- sim.alpha:
+
+  Numeric. Transparency value between `0` (fully transparent) and `1`
+  (opaque) applied to simulated points or lines. Default is `0.15`.
+
+- sim.col:
+
+  Character. Color used to render the simulated permutation cloud or
+  lines. Default is `"grey60"`.
+
+- sim.pch:
+
+  Integer or character. Plotting symbol for simulated points when
+  `sim.type = "points"`. Default is `16` (solid circle).
+
+- sim.type:
+
+  Character. Format of the simulated envelope display: `"points"`
+  (default) overlays a point cloud emphasizing density concentration,
+  while `"lines"` draws connected quantile lines for each permutation
+  run (spaghetti plot).
+
 - show.par:
 
   Boolean determining if parameters such as power transformation and
@@ -140,7 +176,8 @@ eda_qq(
 
 - q:
 
-  Boolean determining if `inner` data region should be shaded.
+  Boolean determining if `inner` data region should be shaded. This is
+  automatically set to `FALSE` if `tails=TRUE`.
 
 - q.type:
 
@@ -155,7 +192,8 @@ eda_qq(
 
   Boolean determining if points outside of the `inner` region should be
   symbolized differently. Tail-end points are symbolized via the
-  `tail.pch`, `tail.p.col` and `tail.p.fill` arguments.
+  `tail.pch`, `tail.p.col` and `tail.p.fill` arguments. If this option
+  is selected, `q` will automatically be set to `FALSE`.
 
 - tail.pch:
 
@@ -348,6 +386,15 @@ tail-end points symbolized differently by setting `tails = TRUE` and
 The middle dashed line represents each batch's median value. It can be
 turned off by setting `med = FALSE`  
   
+To help assess whether deviations from the reference line (y = x or y =
+0) reflect true structural differences (e.g., offset, scale, or tail
+behavior) rather than natural sampling variation, setting `nsim > 0`
+generates an empirical null envelope. The values from both batches are
+pooled and repeatedly permuted across the two groups using
+[`sample`](https://rdrr.io/r/base/sample.html). The resulting quantiles
+are plotted behind the observed data with alpha transparency
+(`sim.alpha`).  
+  
 Console output prints the suggested multiplicative and additive offsets.
 It adopts a resistant line fitting technique to derive the coefficients.
 The suggested offsets output applies to the raw or re-expressed data but
@@ -357,7 +404,7 @@ Eyeballing the offsets may sometimes result in a more satisfactory
 characterization of the differences between batches. See the QQ plot
 article for an introduction on its use and interpretation.  
   
-To generate a Tukey mean-difference plot, set `med = TRUE`.  
+To generate a Tukey mean-difference plot, set `md = TRUE`.  
   
 For more information on this function and on interpreting a QQ plot see
 the [QQ plot

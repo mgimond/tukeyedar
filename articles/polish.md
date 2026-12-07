@@ -522,7 +522,7 @@ plot(M2, "diagnostic")
 ![](polish_files/figure-html/unnamed-chunk-44-1.png)
 
                           int      Comparison Value^1 
-      -0.00000000000006765046  0.94087202738251118905
+      -0.00000000000001967413  0.94087202738251107803
 
 Here’s what we can glean from the output:
 
@@ -762,7 +762,7 @@ plot(M5, plot = "diagnostic", res.size = 0.8, row.size = 0.8, col.size = 0.8)
 ![](polish_files/figure-html/unnamed-chunk-54-1.png)
 
                          int     Comparison Value^1 
-      -0.0000000000002538246  0.9216920713797585041
+      -0.0000000000003566348  0.9216920713797582820
 
 There is strong evidence of interaction. The slope of 0.92 can be used
 to estimate a power transformation via \\1 - slope\\. This is close to
