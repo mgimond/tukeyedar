@@ -153,20 +153,20 @@ categorical (grouping) variable or, for a bivariate dataset, a model
 output from an [`lm()`](https://rdrr.io/r/stats/lm.html),
 [`eda_lm()`](https://mgimond.github.io/tukeyedar/reference/eda_lm.md) or
 [`eda_rline()`](https://mgimond.github.io/tukeyedar/reference/eda_rline.md)
-function.\
-\
+function.  
+  
 The `stat` argument only applies to univariate data and allows the user
 to choose the summary statistic to fit to the data (either mean or
 median). This statistic is also used to recenter the fitted values in
-the rfs plot.\
-\
+the rfs plot.  
+  
 The `q` argument, when set to `TRUE`, will add a shaded region to the
 residual quantile plot highlighting the mid portion of the data defined
 by the `inner` argument (set to 90 percent of the mid values, by
 default). The range defined by the mid portion of the data is
 highlighted in the left plot for comparison with the the full range
-defined by the fitted values.\
-\
+defined by the fitted values.  
+  
 The `bar` option, when set to `TRUE`, adds a narrow stacked barplot that
 compares the spread covered by the residuals (red bar) with the spread
 covered by the fitted values (green bar). The residual spread is
@@ -178,8 +178,8 @@ The stacked bar plot can be helpful in quickly gauging the effect the
 fitted values have in explaining the variability in the data. The longer
 the green bar relative to the red bar, the greater the grouping
 variable's (for univariate data) or linear model's (for bivariate data)
-effect in minimizing the uncertainty in the estimated value.\
-\
+effect in minimizing the uncertainty in the estimated value.  
+  
 Setting `nsim > 0` generates an empirical null envelope for both the
 fitted values and residual panels. For univariate grouping models, group
 labels are repeatedly permuted across observations using

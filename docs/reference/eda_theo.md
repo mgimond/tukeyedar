@@ -229,14 +229,14 @@ plot (`dist="unif"`), gamma QQ plot (`dist="gamma"`), chi-squared QQ
 plot (`dist="chisq"`), and the Weibull QQ plot (`dist="weibull"`) are
 supported. By default, the Normal QQ plot maps the unit Normal quantiles
 to the x-axis (i.e. centered on a mean of 0 and standard deviation of 1
-unit).\
-\
+unit).  
+  
 Note that arguments can be passed to the respective quantile functions
 via the `d.list` argument. Some quantile functions require at least one
 argument. For example, the `qgamma` function requires that the shape
 parameter be specified and the `qchisq` function requires that the
-degrees of freedom, `df`, be specified. See examples.\
-\
+degrees of freedom, `df`, be specified. See examples.  
+  
 To help evaluate whether departures from the theoretical reference line
 reflect true non-conformance to the target distribution rather than
 natural sampling variability, setting `nsim > 0` generates an empirical

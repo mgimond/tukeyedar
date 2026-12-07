@@ -44,8 +44,8 @@ df   <- data.frame(base,
 df$yield <- df$base
 ```
 
-The variable `yield` is the response variable. At this point, it’s soley
-a function of the `base` yield value.
+The variable `yield` is the response variable. At this point, it’s
+solely a function of the `base` yield value.
 
 ![](anova_files/figure-html/unnamed-chunk-2-1.png)
 
@@ -72,12 +72,12 @@ pounds respectively.
 df$yieldP <- df$base + df$P
 ```
 
-We will refer to the simple formula we use to create our data the
+We will refer to the simple formula we use to create our data as the
 *generative model*.
 
 This gives us the following model:
 
-\\ Yield\_{(P,\\ N)} = 10 + 0.5(P0.5) + 1.5(P1.5) + 2(P2.0) \\ Where the
+\\ Yield\_{(P)} = 10 + 0.5(P0.5) + 1.5(P1.5) + 2(P2.0) \\ Where the
 `P0.5`, `P1.5` and `P2.0` are binary values that take on a value of `0`
 or `1` depending on which Phosphorous treatment was applied to the
 potted plants.
@@ -113,9 +113,9 @@ aov(yieldP ~ Plevel, df) |> model.tables()
 This above approach makes use of least square method–a popular
 implementation of an ANOVA analysis. Note that
 [`aov()`](https://rdrr.io/r/stats/aov.html) requires that the factors be
-passes as characters (or R factors) and not as the numeric `N` and `P`
-values otherwise, R would have treated `P` and `N` as a single
-continuous variable and performed a linear regression
+passed as characters (or R factors) and not as the numeric `N` and `P`
+values; otherwise, R would have treated `P` and `N` as a single
+continuous variable and performed a linear regression.
 
 The [`aov()`](https://rdrr.io/r/stats/aov.html) function is the
 standard, but for the rest of this article, we’ll use a function from
@@ -156,10 +156,10 @@ MP$global
 
 This results in a model of the form:
 
-\\ Yield = 11.334 -0.833(P0.5) + 0.167(P1.5) + 0.667(P2.0) \\ This might
-look like a completely different model from the one used to construct
-the dataset, but it’s just a different way of telling the same story.
-Let’s calculate the yield for a plant given the `P1.5` treatment:
+\\ Yield\_{(P)} = 11.334 -0.833(P0.5) + 0.167(P1.5) + 0.667(P2.0) \\
+This might look like a completely different model from the one used to
+construct the dataset, but it’s just a different way of telling the same
+story. Let’s calculate the yield for a plant given the `P1.5` treatment:
 
 \\ Yield\_{(P1.5)} = 11.334 -0.833(0) +0.167(1) + 0.667(0) = 11.5 \\
 It’s the exact same yield we created with our simple model \\10 + 1.5 =
@@ -192,7 +192,7 @@ another. The previous model can be augmented as,
 df$yieldPN <- df$base + df$N + df$P
 ```
 
-This yields the following mathematical mode:
+This yields the following mathematical model:
 
 \\ Yield\_{(P,\\ N)} = 10 + 0.5(P0.5) + 1.5(P1.5) + 2(P2.0) + 1(N1) +
 2(N2) \\ As with the Phosphorous factors, the Nitrogen factors take on a
@@ -230,7 +230,7 @@ MPN$effects
 ## -0.5  0.5
 ```
 
-The output gives us a gloabl mean and the effects for both `Plevel` and
+The output gives us a global mean and the effects for both `Plevel` and
 `Nlevel.`
 
 - Global Mean: 12.833
@@ -265,12 +265,15 @@ Nitrogen factor does. This doesn’t mean that every level of P is better
 than N, but that the choice of Phosphorous level has a bigger impact on
 the final outcome.
 
-Here’s how we can tell from the effect values: \* For Nitrogen, the
-effects are `-0.5` and `+0.5`. The “swing” from the worst level (N1) to
-the best level (N2) is `(+0.5) - (-0.5) = 1` pound of tomatoes. \* For
-Phosphorous, the effects range from `-0.833` to `+0.667`. The “swing”
-from the worst level (P0.5) to the best level
-`(P2.0) is (+0.667) - (-0.833) = 1.5` pounds.
+Here’s how we can tell from the effect values:
+
+- For Nitrogen, the effects are `-0.5` and `+0.5`. The “swing” from the
+  worst level (N1) to the best level (N2) is `(+0.5) - (-0.5) = 1` pound
+  of tomatoes.
+
+- For Phosphorous, the effects range from `-0.833` to `+0.667`. The
+  “swing” from the worst level (P0.5) to the best level
+  `(P2.0) is (+0.667) - (-0.833) = 1.5` pounds.
 
 Because the total range of influence is bigger for Phosphorous (a 1.5 lb
 swing) than for Nitrogen (a 1.0 lb swing), the ANOVA correctly
@@ -342,7 +345,7 @@ combinations except for `N=2` and `P=2` where we’ll add a boost of
 ``` r
 
 df$interaction <- ifelse(df$N == 2 & df$P == 2, 2.5, 0)
-df$yieldPN2 <- df$base + df$N + df$P + + df$interaction
+df$yieldPN2 <- df$base + df$N + df$P + df$interaction
 ```
 
 ![](anova_files/figure-html/unnamed-chunk-14-1.png)
@@ -430,14 +433,14 @@ model which includes the global mean, the two main effects, and all six
 of the individual interaction adjustments:
 
 \\ \begin{align} {Yield\_{(P,\\ N)}} &= 13.25 - 1.25(P0.5) -0.25(P1.5) +
-1.5(P2.0) - 0.92(N1) + 0.92(N2) \\ &0.417(P0.5:N1) + 0.417(P1.5:N1) -
+1.5(P2.0) - 0.92(N1) + 0.92(N2) \\ &+ 0.417(P0.5:N1) + 0.417(P1.5:N1) -
 0.833(P2.0:N1) \\ &- 0.417(P0.5:N2) - 0.417(P1.5:N2) + 0.833(P2.0:N2)
 \end{align} \\ Where the interactive factor levels (e.g. `(P0.5:N1)`)
 are binary values that take on a `1` if the response value is associated
 with that combination of effects.
 
 Recall from our earlier discussion that the ANOVA does not seek to
-recreated the base model used to generate the data. As such, it’s no
+recreate the base model used to generate the data. As such, it’s no
 surprise that non-zero values are associated with the interactive
 effects that were explicitly set to 0 in the base model.
 
@@ -445,8 +448,8 @@ Revisiting our example of the tomato yield for a treatment of `P2.0:N2`,
 we can now use the full model, which includes the main effects plus the
 specific interaction effect for that cell
 
-\\ \begin{align} {Yield\_{(P,\\ N)}} &= 13.25 - 1.25(0) -0.25(0) +
-1.5(1) - 0.92(0) + 0.92(1) \\ &0.417(0) + 0.417(0) - 0.833(0) \\ &-
+\\ \begin{align} {Yield\_{(P2.0,\\ N2)}} &= 13.25 - 1.25(0) -0.25(0) +
+1.5(1) - 0.92(0) + 0.92(1) \\ &+ 0.417(0) + 0.417(0) - 0.833(0) \\ &-
 0.417(0) - 0.417(0) + 0.833(1) = 16.5 \end{align} \\ This matches the
 16.5 lbs yield we originally generated. By including the interaction
 term, the model can now perfectly explain the data.
@@ -476,8 +479,8 @@ variation a formal name: the **Residual**, often symbolized by the Greek
 letter \\\varepsilon\\.
 
 As such, when fitting a model to data other than one created
-synthetically (as is the case here), you want to include a **Residuals**
-component, \\\varepsilon\\ to your model. Given that some of the yield
+synthetically (as is the case here), you want to add a **Residuals**
+component, \\\varepsilon\\, to your model. Given that some of the yield
 data in `df$yieldPN2` was not captured by the `N` and `P` components,
 our earlier equation was not complete. Adding \\\varepsilon\\ completes
 the model.
@@ -532,7 +535,7 @@ Let’s return to our baseline scenario: six tomato plants with no
 fertilizer. This time, we’ll introduce the natural variability we
 discussed by giving each plant a slightly different base yield.
 
-If we layout the plants in a grid, we have the following yield
+If we lay out the plants in a grid, we have the following yield
 distributions:
 
 ![](anova_files/figure-html/unnamed-chunk-20-1.png)
@@ -581,10 +584,9 @@ MR$residuals
 The output shows exactly what we designed it to: the main effects for
 `Plevel` and `Nlevel` are zero. All the variability we added has been
 isolated perfectly into the **Residuals**. This is because we
-intentionally created a “noise” vector that was perfectly balanced, or
-*orthogonal*, to our experimental design. This isn’t just luck; it’s a
-crucial design principle that ensures our noise doesn’t masquerade as a
-fake effect, a problem known as **confounding**
+intentionally created a “noise” vector that was perfectly balanced,
+preventing random noise from biasing our factor estimates, or
+masquerading as a true treatment effect due to lack of balance.
 
 The variability decomposition plot shows this visually: there is
 variation in the Response and the Residuals, but no effects for P or N.
@@ -661,7 +663,7 @@ This plot reveals the true power of ANOVA. Look closely:
   the “perfect world” of Part 1. The noise did not distort the signal at
   all.
 - The `Residuals` component is a perfect match for the noise we analyzed
-  in Step 1. The residuals from our addtive model (`MRPN`) should
+  in Step 1. The residuals from our additive model (`MRPN`) should be
   numerically identical to the residuals from our noise-only model
   (`MR`). Let’s check:
 
@@ -757,13 +759,20 @@ plot(MRPN2, plot = "diagnostic")
 
 This plot is specifically designed to hunt for hidden multiplicative
 interactions. It graphs the **Residuals** from our additive model
-against a set of **Comparison Value** calculated from the main effects.
-If the points were to form a random, unstructured cloud around the
-horizontal line, it would suggest our additive model is sufficient.
+against a set of **Comparison Values** (\\CV\_{ij}\\) calculated from
+the main effects as follows:
 
-But here, we see a clear (downward) sloping trend. This non-random
-pattern is evidence that our simple additive model is may not be
-appropriate and that a hidden interaction effect is at play.
+\\\text{CV}\_{ij} = \frac{\hat{\alpha}\_i \cdot
+\hat{\beta}\_j}{\hat{\mu}}\\ where \\\hat{\alpha}\_i\\ is the main
+effect for level \\i\\ of the first factor (e.g., Phosphorous),
+\\\hat{\beta}\_j\\ is the main effect for level \\j\\ of the second
+factor (e.g., Nitrogen), and \\\hat{\mu}\\ is the global mean.
+
+If the points were to form a random, unstructured cloud around the
+horizontal line, it would suggest our additive model is sufficient. But
+here, we see a clear (downward) sloping trend. This non-random pattern
+is evidence that our simple additive model may not be appropriate and
+that a hidden interaction effect is at play.
 
 #### The Final Decomposition: Fitting the Complete Model
 
@@ -842,7 +851,7 @@ for each of our 6 treatment cells, for a total of 12 plants.
 ![](figures/plants_replicates.png)
 
 We will give each of these 12 plants its own unique “noise” value
-(ecnompassed in the `base` value).
+(encompassed in the `base` value).
 
 ``` r
 
@@ -944,7 +953,7 @@ models grow in complexity.
 If you’d like to continue exploring the concepts covered in this
 article, here are a few recommended resources:
 
-- For a *robust alternative* of a traditional ANOVA, see the [median
+- For a *robust alternative* to a traditional ANOVA, see the [median
   polish
   article](https://mgimond.github.io/tukeyedar/articles/polish.md) and
   its accompanying function

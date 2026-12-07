@@ -216,8 +216,8 @@ Returns a dataframe with `x` (or its residuals if `resid = TRUE`),
 
 The function will generate a multi-panel pooled values QQ plots. The
 function defaults to a pooled residuals QQ plots which is the most
-common use for this kind of plot.\
-\
+common use for this kind of plot.  
+  
 To assess whether observed departures in individual group panels reflect
 genuine group-specific distributional shifts rather than natural
 within-group sampling variability, `eda_qqpool()` includes an optional
