@@ -76,7 +76,7 @@ Gimond</h4>
             
             <h4 data-toc-skip class="date">2026-12-07</h4>
       
-      <small class="dont-index">Source: <a href="https://github.com/mgimond/tukeyedar/blob/main/vignettes/polish.Rmd" class="external-link"><code>vignettes/polish.Rmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mgimond/tukeyedar/blob/v0.7.0/vignettes/polish.Rmd" class="external-link"><code>vignettes/polish.Rmd</code></a></small>
       <div class="d-none name"><code>polish.Rmd</code></div>
     </div>
 
@@ -528,7 +528,7 @@ viewed by setting <code>maxiter</code> to <code>0</code> in the call to
 <span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">M2</span>, <span class="st">"diagnostic"</span><span class="op">)</span></span></code></pre></div>
 <p><img src="polish_files/figure-html/unnamed-chunk-44-1.png" class="r-plt" alt="" width="528"></p>
 <pre><code>                      int      Comparison Value^1 
-  -0.00000000000001967413  0.94087202738251107803</code></pre>
+  -0.00000000000006139792  0.94087202738251107803</code></pre>
 <p>Here’s what we can glean from the output:</p>
 <ul>
 <li>Overall, the median earnings is $41,359</li>
@@ -735,7 +735,7 @@ F-test can be untrustworthy.</p>
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">M5</span>, plot <span class="op">=</span> <span class="st">"diagnostic"</span>, res.size <span class="op">=</span> <span class="fl">0.8</span>, row.size <span class="op">=</span> <span class="fl">0.8</span>, col.size <span class="op">=</span> <span class="fl">0.8</span><span class="op">)</span></span></code></pre></div>
 <p><img src="polish_files/figure-html/unnamed-chunk-54-1.png" class="r-plt" alt="" width="268.8"></p>
 <pre><code>                     int     Comparison Value^1 
-  -0.0000000000003566348  0.9216920713797582820</code></pre>
+  -0.0000000000005459133  0.9216920713797582820</code></pre>
 <p>There is strong evidence of interaction. The slope of 0.92 can be
 used to estimate a power transformation via <span class="math inline">\(1 - slope\)</span>. This is close to the power
 transformation of 0.1 we ended up adopting in the median polish

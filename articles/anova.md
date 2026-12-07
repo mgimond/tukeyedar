@@ -754,7 +754,7 @@ plot(MRPN2, plot = "diagnostic")
 
 ``` output
 ##                        int Comparison Value for P:N^1 
-##               -5.12212e-17               -3.26393e+00
+##               1.260718e-17              -3.263930e+00
 ```
 
 This plot is specifically designed to hunt for hidden multiplicative
