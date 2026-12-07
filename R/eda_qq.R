@@ -111,7 +111,7 @@
 #'   characterization of the differences between batches. See the QQ plot
 #'   article for an introduction on its use and interpretation.
 #'   \cr \cr
-#'   To generate a Tukey mean-difference plot, set \code{med = TRUE}.
+#'   To generate a Tukey mean-difference plot, set \code{md = TRUE}.
 #'   \cr \cr
 #'   For more information on this function and on interpreting a QQ plot see
 #'   the \href{../articles/qq.html}{QQ plot article}.
