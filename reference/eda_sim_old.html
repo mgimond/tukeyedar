@@ -45,12 +45,12 @@ This function is deprecated. Use eda_sim instead."><meta property="og:image" con
 <div class="row">
   <main id="main" class="col-md-9"><div class="page-header">
       <img src="../logo.svg" class="logo" alt=""><h1>Simulate data using Fleishman transformation</h1>
-      <small class="dont-index">Source: <a href="https://github.com/mgimond/tukeyedar/blob/v0.7.0/R/eda_sim_old.R" class="external-link"><code>R/eda_sim_old.R</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/mgimond/tukeyedar/blob/main/R/eda_sim_old.R" class="external-link"><code>R/eda_sim_old.R</code></a></small>
       <div class="d-none name"><code>eda_sim_old.Rd</code></div>
     </div>
 
     <div class="ref-description section level2">
-    <p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a> <br><br></p>
+    <p><a href="https://lifecycle.r-lib.org/articles/stages.html#deprecated" class="external-link"><img src="figures/lifecycle-deprecated.svg" alt="[Deprecated]"></a></p>
 <p>This function is deprecated. Use <code>eda_sim</code> instead.</p>
     </div>
 
@@ -109,13 +109,13 @@ to approximate the specified skewness and excess kurtosis, and <code>X</code> is
 standard normal variable. The coefficients are solved using a numerical
 optimization approach based on minimizing the residuals of Fleishman's
 equations. An excess kurtosis is defined as the kurtosis of a Normal
-distribution (k=3) minus 3. <br><br></p>
+distribution (k=3) minus 3.</p>
 <p>The function is valid for a skewness range of -3 to 3 and an excess kurtosis
 greater than <code>-1.13168 + 1.58837 * skew ^ 2</code>. If <code>check = TRUE</code>,
 the function will warn the user if an invalid combination of skewness and
 kurtosis are passed to the function. Deviation from the recommended combination
 will result in a distribution that may not reflect the desired skewness and
-kurtosis values. <br><br></p>
+kurtosis values.</p>
 <p>If the proper combination of skewness and kurtosis parameters are passed to the
 function, the output distribution will have a mean of around <code>0</code> and a
 variance of around <code>1</code>. But note that a strongly skewed distribution will
@@ -126,7 +126,7 @@ of the distribution, particularly higher-order moments like skewness and kurtosi
 distributions. Psychometrika, 43, 521–532.</p></li>
 <li><p>Wicklin, R. (2013). Simulating Data with SAS (Appendix D: Functions
 for Simulating Data by Using Fleishman’s Transformation). Cary, NC: SAS
-Institute Inc. Retrieved from  https://tinyurl.com/4tustnph</p></li>
+Institute Inc. Retrieved from  <a href="https://tinyurl.com/4tustnph" class="external-link">https://tinyurl.com/4tustnph</a></p></li>
 </ul></div>
 
     <div class="section level2">

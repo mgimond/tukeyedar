@@ -73,9 +73,9 @@ eda_sl(
 
 - sprd:
 
-  Choice of spreads used in the spread-versus-level plot (i.e. when
-  `type = "level"`). Either interquartile, `sprd = "IQR"` or
-  fourth-spread, `sprd = "frth"` (default).
+  Choice of spreads used in the s-l plot (i.e. when `type = "level"`).
+  Either interquartile, `sprd = "IQR"` or fourth-spread, `sprd = "frth"`
+  (default).
 
 - jitter:
 
@@ -295,7 +295,8 @@ eda_sl(
 
   `stats`
 
-  :   Logical; if `TRUE`, displays model statistics (R², β, p-value).
+  :   Logical; if `TRUE`, displays model statistics (\\R^2\\, \\\beta\\,
+      p-value).
 
   `stat.size`
 

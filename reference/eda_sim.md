@@ -1,7 +1,7 @@
 # Simulate data using Fleishman transformation
 
-**\[experimental\]**  
-  
+**\[experimental\]**
+
 Generates random data with the specified skewness and excess kurtosis
 using the Fleishman transformation method.
 
@@ -93,7 +93,7 @@ moments like skewness and kurtosis.
 
 - Wicklin, R. (2013). Simulating Data with SAS (Appendix D: Functions
   for Simulating Data by Using Fleishman’s Transformation). Cary, NC:
-  SAS Institute Inc. Retrieved from https://tinyurl.com/4tustnph
+  SAS Institute Inc. Retrieved from <https://tinyurl.com/4tustnph>
 
 ## Examples
 

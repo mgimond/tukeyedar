@@ -1,6 +1,6 @@
 # Changelog
 
-## tukeyedar 0.6.0.9000
+## tukeyedar 0.7.0
 
 ### New features
 

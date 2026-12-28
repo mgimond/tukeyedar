@@ -198,7 +198,8 @@ plot(x, plot = "rd", xlab = NULL, ylab = NULL, loe = TRUE, sd = FALSE, ...)
 
   `stats`
 
-  :   Logical; if `TRUE`, displays model statistics (R², β, p-value).
+  :   Logical; if `TRUE`, displays model statistics (\\R^2\\, \\\beta\\,
+      p-value).
 
   `stat.size`
 

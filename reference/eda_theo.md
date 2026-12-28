@@ -225,7 +225,7 @@ quantiles. Any transformation applied to `x` is reflected in the output.
 
 The function generates a theoretical QQ plot. Currently, only the Normal
 QQ plot (`dist="norm"`), exponential QQ plot (`dist="exp"`), uniform QQ
-plot (`dist="unif"`), gamma QQ plot (`dist="gamma"`), chi-squared QQ
+plot (`dist="unif"`), gamma QQ plot (`dist = "gamma"`), chi-squared QQ
 plot (`dist="chisq"`), and the Weibull QQ plot (`dist="weibull"`) are
 supported. By default, the Normal QQ plot maps the unit Normal quantiles
 to the x-axis (i.e. centered on a mean of 0 and standard deviation of 1

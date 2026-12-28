@@ -8,13 +8,13 @@
 ## Citation
 
 Source:
-[`inst/CITATION`](https://github.com/mgimond/tukeyedar/blob/v0.7.0/inst/CITATION)
+[`inst/CITATION`](https://github.com/mgimond/tukeyedar/blob/main/inst/CITATION)
 
 text
 
     @Misc{,
-      title = {tukeyedar: A package of Tukey inspired EDA functions},
+      title = {Tukey-Inspired Methods for Resistant and Visual Exploratory Data Analysis},
       author = {Manuel Gimond},
       url = {https://mgimond.github.io/tukeyedar/},
-      year = {2024},
+      year = {2026},
     }
