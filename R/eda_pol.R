@@ -58,7 +58,7 @@
 #' @references
 #'
 #' \itemize{
-#'   \item Hoaglin, David C. and Mosteller, Frederick and Tukey, John W. (1985). 
+#'   \item Hoaglin, David C. and Mosteller, Frederick and Tukey, John W. (1985).
 #' Exploring data tables, trends, and shapes.
 #'   \item Tukey, John W. 1977. Exploratory Data Analysis. Addison-Wesley
 #'   \item \href{../articles/polish.html}{Median polish article}}
@@ -72,15 +72,15 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
                      offset = 0.00001, col.quant = FALSE, colpal = "RdYlBu",
                      adj.mar = TRUE, res.size = 1, row.size = 1, col.size = 1,
                      res.txt = TRUE, label.txt = TRUE, base = exp(1), ...){
-  
-  
+
+
   if(!missing(x))
   {
     row <- deparse(substitute(row))
     col <- deparse(substitute(col))
     val <- deparse(substitute(val))
   }
-  
+
   if(is.data.frame(x)){
     # Check that table is properly formatted ----
     if(dim(x)[2] < 3) stop("The data frame must be in long form with at least 3 columns.")
@@ -90,40 +90,40 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
   } else {
     stop("Table must be a three column dataframe.")
   }
-  
-  
+
+
   x2 <- data.frame(x[[col]], x[[row]], x[[val]])
   colnames(x2) <- c(col, row, val)
-  
+
   if( (any(x2[[val]] < 0)) & (p < 1 )) {
     stop(paste("You are applying a power of ",p," to negative values."))
   }
-  
+
   if( (any(x2[[val]] == 0)) & (p < 0 )) {
     x2[[val]] <-  x2[[val]] + offset
     print("Warning: zeros were found in the data. Given a negative power, an offset was added")
     print("This may lead to large residuals")
   }
-  
-  
+
+
   # Check re-expression is desired
   if(p !=1){
     x2[[val]] <- eda_re(x2[[val]], p = p, tukey = tukey, base = base)
   }
-  
+
   # Keep copy of orignal values
   x0 <- x2[3]
-  
+
   # Get values column ----
   # val <- colnames(x)[-which(colnames(x) %in% c(row, col))]
   # val <- substitute(val)
-  
+
   # row.eff <-  aggregate(val ~ eval(row), data = x2, FUN = \(x) 0)
   row.eff <-  aggregate(x2[[val]] ~ x2[[row]], FUN = \(x) 0)
   col.eff <-  aggregate(x2[[val]] ~ x2[[col]], FUN = \(x) 0)
   colnames(row.eff) <- c(row, val)
   colnames(col.eff) <- c(col, val)
-  
+
   # Get initial global effect and residuals ----
   # If maxiter == 0, output original data table
   if(maxiter == 0) {
@@ -136,59 +136,59 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
     global <- stat(x2[[val]], na.rm = TRUE)
     x2[[val]] <- x2[[val]] - global
     res.sum1 <- 0
-    
+
     # Proceed with the polish routine ----
     for (i in seq_len(maxiter)){
-      
+
        # Step 1: Calculate row medians from current residuals
        row_medians_calc <- aggregate(x2[[val]] ~ x2[[row]], FUN = stat)
        # Extract values and names (levels) correctly from the aggregate output
-       row_levels_order <- row_medians_calc[[1]] 
-       row_medians_val <- row_medians_calc[[2]]  
-       
+       row_levels_order <- row_medians_calc[[1]]
+       row_medians_val <- row_medians_calc[[2]]
+
        # Step 2: Update row effects (add row medians)
        match_idx_row_eff <- match(row_levels_order, row.eff[[row]])
        row.eff[[val]][match_idx_row_eff] <- row.eff[[val]][match_idx_row_eff] + row_medians_val
-       
+
        # Step 3: Update global effect (add median of current column effects)
        global <- global + stat(col.eff[[val]], na.rm = TRUE)
-       
+
        # Step 4: Center column effects (subtract median from col.eff)
        col_eff_median <- stat(col.eff[[val]], na.rm = TRUE)
        col.eff[[val]] <- col.eff[[val]] - col_eff_median
-       
+
        # Step 5: Subtract row medians from residuals
        # Create a named vector for easy lookup by row level
-       row_medians_named <- setNames(row_medians_val, as.character(row_levels_order)) 
+       row_medians_named <- setNames(row_medians_val, as.character(row_levels_order))
        # Subtract the appropriate row median for each row in x2
        # Use as.character for robust lookup, especially if row names are purely numeric
        x2[[val]] <- x2[[val]] - row_medians_named[as.character(x2[[row]])]
-       
+
        # Step 6: Calculate column medians from new residuals
        col_medians_calc <- aggregate(x2[[val]] ~ x2[[col]], FUN = stat)
        # Extract values and names (levels) correctly from the aggregate output
        col_levels_order <- col_medians_calc[[1]] # CORRECTED: Access first column (levels)
        col_medians_val <- col_medians_calc[[2]]  # CORRECTED: Access second column (calculated values)
-       
+
        # Step 7: Update column effects (add column medians)
        # Use match to correctly add to the potentially reordered col.eff
        match_idx_col_eff <- match(col_levels_order, col.eff[[col]])
        col.eff[[val]][match_idx_col_eff] <- col.eff[[val]][match_idx_col_eff] + col_medians_val
-       
+
        # Step 8: Update global effect (add median of current row effects)
        global <- global + stat(row.eff[[val]], na.rm = TRUE)
-       
+
        # Step 9: Center row effects (subtract median from row.eff)
        row_eff_median <- stat(row.eff[[val]], na.rm = TRUE)
        row.eff[[val]] <- row.eff[[val]] - row_eff_median
-       
+
        # Step 10: Subtract column medians from residuals
        # Create a named vector for easy lookup by col level
        col_medians_named <- setNames(col_medians_val, as.character(col_levels_order)) # Use as.character here too for safety
        # Subtract the appropriate col median for each col in x2
        # Use as.character for robust lookup
        x2[[val]] <- x2[[val]] <- x2[[val]] - col_medians_named[as.character(x2[[col]])]
-       
+
        # Convergence check follows as in your original code:
        res.sum2 <- sum(abs(x2[[val]]), na.rm = TRUE)
        if(res.sum2 == 0 | abs(res.sum2 - res.sum1) < eps){
@@ -196,7 +196,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
        } else{
          res.sum1 <- res.sum2
        }
-      
+
       # Legacy loop ----
       #row.pol <- aggregate(x2[[val]] ~ x2[[row]], FUN = stat)
       # colnames(row.pol) <- c(row, val)
@@ -206,7 +206,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
       # x2 <- merge(x2, row.pol, by = row, suffixes = c("",".fun"))
       # x2[[val]] <- x2[[val]] - x2[[paste0(val,".fun")]]
       # x2[[paste0(val,".fun")]] <- NULL
-      # 
+      #
       # col.pol <- aggregate(x2[[val]] ~ x2[[col]], FUN = stat)
       # colnames(col.pol) <- c(col, val)
       # col.eff[[val]] <- col.eff[[val]] + col.pol[[val]]
@@ -215,22 +215,22 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
       # x2 <- merge(x2, col.pol, by = col, suffixes = c("",".fun"))
       # x2[[val]] <- x2[[val]]  - x2[[paste0(val,".fun")]]
       # x2[[paste0(val,".fun")]] <- NULL
-      # 
+      #
       # res.sum2 <- sum(abs(x2[[val]]))
       # if(res.sum2 == 0 | abs(res.sum2 - res.sum1) < eps){
       #   break
       # } else{
       #   res.sum1 <- res.sum2
       # }
-      # End of legacy loop ---- 
+      # End of legacy loop ----
     }
   }
   # End of polish routine ----
-  
+
   # Append original values to the residuals
   names(x2)[3] <- "residuals"
   x2 <- cbind(x2,x0)
- 
+
   # Create wide version of table ----
   x2w <- reshape(x2, direction = "wide",
                  idvar = row, timevar = col, sep = "##")
@@ -241,7 +241,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
   x2w <- cbind(eff = row.eff[[val]], x2w)
   x2w <- x2w[ , c("eff", as.character(col.eff[[col]]))] # Sort column before binding
   x2w <- rbind( eff = c(global, col.eff[[val]]), x2w)
-  
+
   # Respect column levels (if present)
   if(!is.null(levels(x[[col]])) & sort == FALSE) {
     x2w <-  x2w[ , c(colnames(x2w[[col]]), c("eff", levels(x[[col]]))) ]
@@ -251,7 +251,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
     x2[[col]] <- factor(x2[[col]], levels = col.lvl )
     x2w <-  x2w[ , c(colnames(x2w[[col]]), c("eff", col.lvl)) ]
   }
-  
+
   # Respect row levels (if present)
   if(!is.null(levels(x[[row]])) & sort == FALSE) {
     x2w <-  x2w[c("eff", levels(x[[row]])),  ]
@@ -261,7 +261,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
     x2[[row]] <- factor(x2[[row]], levels = row.lvl )
     x2w <-  x2w[c("eff", row.lvl),  ]
   }
-  
+
   # Create output list ----
   names(row.eff)[2] <- "effect"
   names(col.eff)[2] <- "effect"
@@ -284,21 +284,21 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
   resQ   <- as.vector(quantile(abs(x2[[val]]), 0.8, na.rm = TRUE))
   IQ_row <- IQRrow / resQ
   IQ_col <- IQRcol / resQ
-  
+
   # Create list of effects
   effects <- list(
     row = setNames(row.eff[[2]], row.eff[[1]]),
     col = setNames(col.eff[[2]], col.eff[[1]])
   )
   names(effects) <- c(row, col)
-  
+
   # Generate list
   out <- list(wide = x2w, response = val, effects = effects, row = row.eff, col = col.eff,
               global = global, iter = i, long = cv,
               power = p, IQ_row = IQ_row, IQ_col=IQ_col)
   class(out) <- "eda_polish"
-  
-  
+
+
   # Generate plot ----
   if(plot == TRUE){
     plot.eda_polish(x=out, type = "residuals", k = 1,
@@ -306,7 +306,7 @@ eda_pol <- function (x, row= NULL, col = NULL, val = NULL, stat = median, plot =
                     res.size = res.size, row.size = row.size, col.size = col.size,
                     res.txt = res.txt, label.txt = label.txt)
   }
-  
+
   return(out)
 }
 

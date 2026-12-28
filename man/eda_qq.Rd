@@ -185,9 +185,10 @@ linear model).}
     \item{\code{loe.lw}}{Numeric; Loess smooth line width.}
     \item{\code{loe.col}}{Loess smooth color.}
     \item{\code{loe.lty}}{Numeric; Loess smooth line type.}
-    \item{\code{loess.d}}{List; parameters for \code{loess.smooth}, e.g., \code{list(span = 0.7,
-degree = 1)}.}
-    \item{\code{stats}}{Logical; if \code{TRUE}, displays model statistics (R², β, p-value).}
+    \item{\code{loess.d}}{List; parameters for \code{loess.smooth}, e.g.,
+\code{list(span = 0.7, degree = 1)}.}
+    \item{\code{stats}}{Logical; if \code{TRUE}, displays model statistics (\eqn{R^2},
+\eqn{\beta}, p-value).}
     \item{\code{stat.size}}{Text size for \code{stats} plot display.}
     \item{\code{hline}}{Numeric; location(s) of additional horizontal reference lines.
 Can be passed via  the \code{c()} function.}

@@ -5,15 +5,13 @@
 
 <!-- badges: start -->
 
-[![Lifecycle:
-experimental](https://img.shields.io/badge/lifecycle-experimental-orange.svg)](https://lifecycle.r-lib.org/articles/stages.html#experimental)
 [![R-CMD-check](https://github.com/mgimond/tukeyedar/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/mgimond/tukeyedar/actions/workflows/R-CMD-check.yaml)
 <!-- badges: end -->
 
-The `tukeyedar` package houses data exploration tools. Many functions
-are inspired by work published by Tukey (1977), Hoaglin et al. (1983),
-Velleman and Hoaglin (1981), Hoaglin et al. (1985), Hoaglin et al.
-(1990), and Cleveland (1993).
+The `tukeyedar` package implements classical exploratory data analysis
+(EDA) and resistant statistical graphics inspired by Tukey (1977),
+Hoaglin et al. (1983), Velleman and Hoaglin (1981), Hoaglin et al.
+(1985), Hoaglin et al. (1991), and Cleveland (1993).
 
 > This package was initially developed for an introductory course in
 > Exploratory Data Analysis (EDA). As such, many of its functions have
@@ -119,7 +117,7 @@ Tables, Trends, and Shapes*. Wiley.
 
 <div id="ref-FEAV_eda1990" class="csl-entry">
 
-Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1990. *Fundamentals of
+Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1991. *Fundamentals of
 Exploratory Analysis of Variance*. Wiley.
 
 </div>

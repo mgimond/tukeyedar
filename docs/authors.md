@@ -13,8 +13,8 @@ Source:
 text
 
     @Misc{,
-      title = {tukeyedar: A package of Tukey inspired EDA functions},
+      title = {Tukey-Inspired Methods for Resistant and Visual Exploratory Data Analysis},
       author = {Manuel Gimond},
       url = {https://mgimond.github.io/tukeyedar/},
-      year = {2024},
+      year = {2026},
     }

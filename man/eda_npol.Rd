@@ -100,7 +100,7 @@ specific levels of factors  \eqn{i} and  \eqn{j}.
 In \bold{full-effect} mode, the two-factor interactions have already been
 swept out into their own overlays. Therefore, the \bold{cv} column in \code{long}
 represents the product of all main effects divided by the common term  \eqn{m}
-raised to the power of \eqn{(n−1)}. For a model with \eqn{n} factors, this
+raised to the power of \eqn{(n-1)}. For a model with \eqn{n} factors, this
 gives us:
 
 \deqn{

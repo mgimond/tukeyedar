@@ -40,8 +40,8 @@
 #' @param asp Logical; whether to preserve the aspect ratio (ignored if
 #'   \code{square = FALSE}).
 #' @param square Logical; whether to create a square plotting window.
-#' @param grey Numeric between \code{0-1}; controls grayscale background elements
-#' (\code{0 = black}, \code{1 = white}).
+#' @param grey Numeric between \code{0-1}; controls grayscale background
+#'  elements (\code{0 = black}, \code{1 = white}).
 #' @param pch Integer; point symbol.
 #' @param p.col Point border color.
 #' @param p.fill Point fill color.
@@ -56,9 +56,10 @@
 #' @param loe.lw Numeric; Loess smooth line width.
 #' @param loe.col Loess smooth color.
 #' @param loe.lty Numeric; Loess smooth line type.
-#' @param loess.d List; parameters for \code{loess.smooth}, e.g., \code{list(span = 0.7,
-#'   degree = 1)}.
-#' @param stats Logical; if \code{TRUE}, displays model statistics (R², β, p-value).
+#' @param loess.d List; parameters for \code{loess.smooth}, e.g.,
+#'   \code{list(span = 0.7, degree = 1)}.
+#' @param stats Logical; if \code{TRUE}, displays model statistics (\eqn{R^2},
+#'   \eqn{\beta}, p-value).
 #' @param stat.size Text size for \code{stats} plot display.
 #' @param hline Numeric; location(s) of additional horizontal reference lines.
 #'   Can be passed via  the \code{c()} function.

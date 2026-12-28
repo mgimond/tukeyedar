@@ -53,7 +53,7 @@ linear model.}
 \item{base}{Base used with the \code{log()} function if \code{px} or \code{py}
 is \code{0}.}
 
-\item{sprd}{Choice of spreads used in the spread-versus-level plot (i.e.
+\item{sprd}{Choice of spreads used in the s-l plot (i.e.
 when \code{type = "level"}). Either
 interquartile, \code{sprd = "IQR"} or
 fourth-spread, \code{sprd = "frth"} (default).}
@@ -130,8 +130,8 @@ linear model).}
     \item{\code{asp}}{Logical; whether to preserve the aspect ratio (ignored if
 \code{square = FALSE}).}
     \item{\code{square}}{Logical; whether to create a square plotting window.}
-    \item{\code{grey}}{Numeric between \code{0-1}; controls grayscale background elements
-(\code{0 = black}, \code{1 = white}).}
+    \item{\code{grey}}{Numeric between \code{0-1}; controls grayscale background
+elements (\code{0 = black}, \code{1 = white}).}
     \item{\code{pch}}{Integer; point symbol.}
     \item{\code{p.col}}{Point border color.}
     \item{\code{p.fill}}{Point fill color.}
@@ -146,7 +146,8 @@ with quantile shading.}
     \item{\code{loe.lw}}{Numeric; Loess smooth line width.}
     \item{\code{loe.col}}{Loess smooth color.}
     \item{\code{loe.lty}}{Numeric; Loess smooth line type.}
-    \item{\code{stats}}{Logical; if \code{TRUE}, displays model statistics (R², β, p-value).}
+    \item{\code{stats}}{Logical; if \code{TRUE}, displays model statistics (\eqn{R^2},
+\eqn{\beta}, p-value).}
     \item{\code{stat.size}}{Text size for \code{stats} plot display.}
     \item{\code{hline}}{Numeric; location(s) of additional horizontal reference lines.
 Can be passed via  the \code{c()} function.}

@@ -3,9 +3,10 @@
 #'  Simulate data using Fleishman transformation
 #'
 #' @description
-#' `r lifecycle::badge("experimental")` \cr\cr
-#' Generates random data with the specified skewness and excess kurtosis using the
-#' Fleishman transformation method.
+#' `r lifecycle::badge("experimental")`
+#'
+#' Generates random data with the specified skewness and excess kurtosis using
+#' the Fleishman transformation method.
 #'
 #' @param n An integer specifying the number of random data points to generate.
 #' @param skew A numeric value specifying the desired skewness of the simulated data.
@@ -39,8 +40,8 @@
 #' \cr \cr
 #' If \code{check = TRUE}, the function will warn the user if an invalid
 #' combination of skewness and excess kurtosis are passed to the function. If
-#' \code{kurt = NULL} , the function will generate the minimum valid excess kurtosis
-#' value given the input skewness.   \cr \cr
+#' \code{kurt = NULL} , the function will generate the minimum valid excess
+#' kurtosis value given the input skewness.   \cr \cr
 #'
 #' If the proper combination of skewness and kurtosis parameters are passed to the
 #' function, the output distribution will have a mean of around \code{0} and a
@@ -54,7 +55,7 @@
 #'  distributions. Psychometrika, 43, 521–532.
 #'  \item Wicklin, R. (2013). Simulating Data with SAS (Appendix D: Functions
 #'  for Simulating Data by Using Fleishman’s Transformation). Cary, NC: SAS
-#'  Institute Inc. Retrieved from  https://tinyurl.com/4tustnph }
+#'  Institute Inc. Retrieved from  \url{https://tinyurl.com/4tustnph} }
 #'
 #' @examples
 #'

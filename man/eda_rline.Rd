@@ -26,8 +26,8 @@ eda_rline(
 
 \item{py}{Power transformation to apply to the y-variable.}
 
-\item{tukey}{Logical; determining if a Tukey transformation should be adopted.
-(FALSE adopts a Box-Cox transformation).}
+\item{tukey}{Logical; determining if a Tukey transformation should be
+adopted (FALSE adopts a Box-Cox transformation).}
 
 \item{maxiter}{Maximum number of iterations to run.}
 
@@ -68,7 +68,7 @@ each group via an iterative process. This function should mirror the
 built-in \code{stat::line} function in its fitting strategy but it outputs
 additional parameters.
 
-\cr See the accompanying \href{../articles/RLine.html}{resistant line
+See the accompanying \href{../articles/RLine.html}{resistant line
 article} for a detailed breakdown of the resistant line technique.
 }
 \examples{
@@ -98,8 +98,10 @@ plot(M)
 }
 \references{
 \itemize{
-\item Velleman, P. F., and D. C. Hoaglin. 1981. Applications, Basics and Computing of Exploratory Data Analysis. Boston: Duxbury Press.
-\item D. C. Hoaglin, F. Mosteller, and J. W. Tukey. 1983. Understanding Robust and Exploratory Data Analysis. Wiley.}
+\item Velleman, P. F., and D. C. Hoaglin. 1981. Applications, Basics and
+Computing of Exploratory Data Analysis. Boston: Duxbury Press.
+\item D. C. Hoaglin, F. Mosteller, and J. W. Tukey. 1983. Understanding
+Robust and Exploratory Data Analysis. Wiley.}
 }
 \seealso{
 \code{[plot.eda_rline]}

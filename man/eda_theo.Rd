@@ -146,7 +146,7 @@ with an optional null reference simulation envelope.
 The function generates a theoretical QQ plot.
 Currently, only the Normal QQ plot (\code{dist="norm"}), exponential
 QQ plot (\code{dist="exp"}), uniform QQ plot (\code{dist="unif"}),
-gamma QQ plot (\code{dist="gamma"}), chi-squared QQ plot
+gamma QQ plot (\code{dist = "gamma"}), chi-squared QQ plot
 (\code{dist="chisq"}), and the Weibull QQ plot (\code{dist="weibull"}) are
 supported. By default, the Normal QQ plot maps the unit Normal
 quantiles to the x-axis (i.e. centered on a mean of 0 and standard deviation

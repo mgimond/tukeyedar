@@ -32,7 +32,7 @@ This bypasses the need to solve for the parameters.}
 A numeric vector of simulated data points.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}} \cr\cr
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#deprecated}{\figure{lifecycle-deprecated.svg}{options: alt='[Deprecated]'}}}{\strong{[Deprecated]}}
 
 This function is deprecated. Use \code{eda_sim} instead.
 }
@@ -46,14 +46,14 @@ to approximate the specified skewness and excess kurtosis, and \code{X} is a
 standard normal variable. The coefficients are solved using a numerical
 optimization approach based on minimizing the residuals of Fleishman's
 equations. An excess kurtosis is defined as the kurtosis of a Normal
-distribution (k=3) minus 3. \cr\cr
+distribution (k=3) minus 3.
 
 The function is valid for a skewness range of -3 to 3 and an excess kurtosis
 greater than \code{-1.13168 + 1.58837 * skew ^ 2}. If \code{check = TRUE},
 the function will warn the user if an invalid combination of skewness and
 kurtosis are passed to the function. Deviation from the recommended combination
 will result in a distribution that may not reflect the desired skewness and
-kurtosis values. \cr \cr
+kurtosis values.
 
 If the proper combination of skewness and kurtosis parameters are passed to the
 function, the output distribution will have a mean of around \code{0} and a
@@ -67,7 +67,7 @@ of the distribution, particularly higher-order moments like skewness and kurtosi
 distributions. Psychometrika, 43, 521–532.
 \item Wicklin, R. (2013). Simulating Data with SAS (Appendix D: Functions
 for Simulating Data by Using Fleishman’s Transformation). Cary, NC: SAS
-Institute Inc. Retrieved from  https://tinyurl.com/4tustnph }
+Institute Inc. Retrieved from  \url{https://tinyurl.com/4tustnph} }
 }
 \examples{
 

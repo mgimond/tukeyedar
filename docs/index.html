@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Tukey Inspired Exploratory Data Analysis Functions • tukeyedar</title>
+<title>Tukey-Inspired Methods for Resistant and Visual Exploratory Data Analysis • tukeyedar</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -21,9 +21,9 @@
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
-<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Tukey Inspired Exploratory Data Analysis Functions">
-<meta name="description" content="A set of Tukey inspired functions for use in exploring datasets in a robust manner.">
-<meta property="og:description" content="A set of Tukey inspired functions for use in exploring datasets in a robust manner.">
+<script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Tukey-Inspired Methods for Resistant and Visual Exploratory Data Analysis">
+<meta name="description" content="Implements classical exploratory data analysis (EDA) and resistant statistical graphics inspired by John W. Tukey (1977, ISBN:9780134995458) and the subsequent work of David C. Hoaglin et al. (1991, ISBN:9780471527350), and William S. Cleveland (1993, ISBN:9780963488404). Built around the four core EDA themes of revelation through visual displays, residual analysis, power re-expression, and resistance to outliers, the package provides tools for resistant line fitting, two-way and n-way median polish, exploratory ANOVA decomposition via sweeping overlays, empirical and theoretical quantile-quantile plots, Tukey mean-difference plots, spread-level and spread-location diagnostics, residual-fit spread plots, and simulation-based reference envelopes for assessing model structure and variability.">
+<meta property="og:description" content="Implements classical exploratory data analysis (EDA) and resistant statistical graphics inspired by John W. Tukey (1977, ISBN:9780134995458) and the subsequent work of David C. Hoaglin et al. (1991, ISBN:9780471527350), and William S. Cleveland (1993, ISBN:9780963488404). Built around the four core EDA themes of revelation through visual displays, residual analysis, power re-expression, and resistance to outliers, the package provides tools for resistant line fitting, two-way and n-way median polish, exploratory ANOVA decomposition via sweeping overlays, empirical and theoretical quantile-quantile plots, Tukey mean-difference plots, spread-level and spread-location diagnostics, residual-fit spread plots, and simulation-based reference envelopes for assessing model structure and variability.">
 <meta property="og:image" content="https://mgimond.github.io/tukeyedar/logo.svg">
 </head>
 <body>
@@ -76,7 +76,7 @@
 </div>
 <!-- badges: start -->
 
-<p>The <code>tukeyedar</code> package houses data exploration tools. Many functions are inspired by work published by Tukey (1977), Hoaglin et al. (1983), Velleman and Hoaglin (1981), Hoaglin et al. (1985), Hoaglin et al. (1990), and Cleveland (1993).</p>
+<p>The <code>tukeyedar</code> package implements classical exploratory data analysis (EDA) and resistant statistical graphics inspired by Tukey (1977), Hoaglin et al. (1983), Velleman and Hoaglin (1981), Hoaglin et al. (1985), Hoaglin et al. (1991), and Cleveland (1993).</p>
 <blockquote>
 <p>This package was initially developed for an introductory course in Exploratory Data Analysis (EDA). As such, many of its functions have not undergone the rigorous testing and validation typically required for research or production use. Users are advised to exercise caution and verify results independently before applying the package in critical or high-stakes contexts.</p>
 </blockquote>
@@ -134,7 +134,7 @@ Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1983. <em>Understanding Robust an
 Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1985. <em>Exploring Data Tables, Trends, and Shapes</em>. Wiley.
 </div>
 <div id="ref-FEAV_eda1990" class="csl-entry">
-Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1990. <em>Fundamentals of Exploratory Analysis of Variance</em>. Wiley.
+Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1991. <em>Fundamentals of Exploratory Analysis of Variance</em>. Wiley.
 </div>
 <div id="ref-eda1977" class="csl-entry">
 Tukey, John W. 1977. <em>Exploratory Data Analysis</em>. Addison-Wesley.
@@ -156,9 +156,8 @@ Velleman, P. F., and D. C. Hoaglin. 1981. <em>Applications, Basics and Computing
 <div class="license">
 <h2 data-toc-skip>License</h2>
 <ul class="list-unstyled">
-<li>
-<a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a>
-</li>
+<li><a href="LICENSE.html">Full license</a></li>
+<li><small><a href="https://opensource.org/licenses/mit-license.php" class="external-link">MIT</a> + file <a href="LICENSE-text.html">LICENSE</a></small></li>
 </ul>
 </div>
 
@@ -180,7 +179,6 @@ Velleman, P. F., and D. C. Hoaglin. 1981. <em>Applications, Basics and Computing
 <div class="dev-status">
 <h2 data-toc-skip>Dev status</h2>
 <ul class="list-unstyled">
-<li><a href="https://lifecycle.r-lib.org/articles/stages.html#experimental" class="external-link"><img src="https://img.shields.io/badge/lifecycle-experimental-orange.svg" alt="Lifecycle: experimental"></a></li>
 <li><a href="https://github.com/mgimond/tukeyedar/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/mgimond/tukeyedar/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
 </ul>
 </div>

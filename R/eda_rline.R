@@ -11,8 +11,8 @@
 #' @param y   Column assigned to the y axis.
 #' @param px  Power transformation to apply to the x-variable.
 #' @param py  Power transformation to apply to the y-variable.
-#' @param tukey Logical; determining if a Tukey transformation should be adopted.
-#'    (FALSE adopts a Box-Cox transformation).
+#' @param tukey Logical; determining if a Tukey transformation should be
+#'    adopted (FALSE adopts a Box-Cox transformation).
 #' @param base Base used with the log() function if \code{px} or
 #'  \code{py} is \code{0}.
 #' @param maxiter Maximum number of iterations to run.
@@ -45,13 +45,15 @@
 #'   built-in \code{stat::line} function in its fitting strategy but it outputs
 #'   additional parameters.
 #'
-#'   \cr See the accompanying \href{../articles/RLine.html}{resistant line
+#'   See the accompanying \href{../articles/RLine.html}{resistant line
 #'   article} for a detailed breakdown of the resistant line technique.
 #'
 #' @references
 #'   \itemize{
-#'    \item Velleman, P. F., and D. C. Hoaglin. 1981. Applications, Basics and Computing of Exploratory Data Analysis. Boston: Duxbury Press.
-#'    \item D. C. Hoaglin, F. Mosteller, and J. W. Tukey. 1983. Understanding Robust and Exploratory Data Analysis. Wiley.}
+#'    \item Velleman, P. F., and D. C. Hoaglin. 1981. Applications, Basics and
+#'    Computing of Exploratory Data Analysis. Boston: Duxbury Press.
+#'    \item D. C. Hoaglin, F. Mosteller, and J. W. Tukey. 1983. Understanding
+#'    Robust and Exploratory Data Analysis. Wiley.}
 #'
 #' @seealso \code{[plot.eda_rline]}
 #'

@@ -33,9 +33,10 @@ This bypasses the need to solve for the parameters.}
 A numeric vector of simulated data points.
 }
 \description{
-\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}} \cr\cr
-Generates random data with the specified skewness and excess kurtosis using the
-Fleishman transformation method.
+\ifelse{html}{\href{https://lifecycle.r-lib.org/articles/stages.html#experimental}{\figure{lifecycle-experimental.svg}{options: alt='[Experimental]'}}}{\strong{[Experimental]}}
+
+Generates random data with the specified skewness and excess kurtosis using
+the Fleishman transformation method.
 }
 \details{
 The function uses Fleishman's polynomial transformation of the form:
@@ -57,8 +58,8 @@ of \code{-1.13168 + 0.9 + 1.58837 * skew ^ 2} is implemented here.
 \cr \cr
 If \code{check = TRUE}, the function will warn the user if an invalid
 combination of skewness and excess kurtosis are passed to the function. If
-\code{kurt = NULL} , the function will generate the minimum valid excess kurtosis
-value given the input skewness.   \cr \cr
+\code{kurt = NULL} , the function will generate the minimum valid excess
+kurtosis value given the input skewness.   \cr \cr
 
 If the proper combination of skewness and kurtosis parameters are passed to the
 function, the output distribution will have a mean of around \code{0} and a
@@ -72,7 +73,7 @@ of the distribution, particularly higher-order moments like skewness and kurtosi
 distributions. Psychometrika, 43, 521–532.
 \item Wicklin, R. (2013). Simulating Data with SAS (Appendix D: Functions
 for Simulating Data by Using Fleishman’s Transformation). Cary, NC: SAS
-Institute Inc. Retrieved from  https://tinyurl.com/4tustnph }
+Institute Inc. Retrieved from  \url{https://tinyurl.com/4tustnph} }
 }
 \examples{
 

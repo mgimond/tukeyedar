@@ -149,7 +149,7 @@ for the specific levels of factors \\i\\ and \\j\\.
 In **full-effect** mode, the two-factor interactions have already been
 swept out into their own overlays. Therefore, the **cv** column in
 `long` represents the product of all main effects divided by the common
-term \\m\\ raised to the power of \\(n−1)\\. For a model with \\n\\
+term \\m\\ raised to the power of \\(n-1)\\. For a model with \\n\\
 factors, this gives us:
 
 \$\$ CV\_{residual} = \frac{\prod\_{i=1}^{n} \hat{a}\_i}{m^{n-1}} \$\$

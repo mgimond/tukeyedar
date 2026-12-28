@@ -18,7 +18,7 @@
 #'   (FALSE adopts a Box-Cox transformation).
 #' @param base Base used with the \code{log()} function if \code{px} or \code{py}
 #'   is \code{0}.
-#' @param sprd Choice of spreads used in the spread-versus-level plot (i.e.
+#' @param sprd Choice of spreads used in the s-l plot (i.e.
 #'  when \code{type = "level"}). Either
 #'   interquartile, \code{sprd = "IQR"} or
 #'   fourth-spread, \code{sprd = "frth"} (default).

@@ -1,9 +1,9 @@
 # tukeyedar
 
-The `tukeyedar` package houses data exploration tools. Many functions
-are inspired by work published by Tukey (1977), Hoaglin et al. (1983),
-Velleman and Hoaglin (1981), Hoaglin et al. (1985), Hoaglin et al.
-(1990), and Cleveland (1993).
+The `tukeyedar` package implements classical exploratory data analysis
+(EDA) and resistant statistical graphics inspired by Tukey (1977),
+Hoaglin et al. (1983), Velleman and Hoaglin (1981), Hoaglin et al.
+(1985), Hoaglin et al. (1991), and Cleveland (1993).
 
 > This package was initially developed for an introductory course in
 > Exploratory Data Analysis (EDA). As such, many of its functions have
@@ -98,7 +98,7 @@ Robust and Exploratory Data Analysis*. Wiley.
 Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1985. *Exploring Data
 Tables, Trends, and Shapes*. Wiley.
 
-Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1990. *Fundamentals of
+Hoaglin, D. C., F. Mosteller, and J. W. Tukey. 1991. *Fundamentals of
 Exploratory Analysis of Variance*. Wiley.
 
 Tukey, John W. 1977. *Exploratory Data Analysis*. Addison-Wesley.

@@ -22,7 +22,7 @@
 #' @details  This function adds an eda_rline slope and 3-pt summary points to an
 #'   existing scatter plot.
 #'
-#'   \cr See the \href{../articles/polish.html}{Resistant Line article} for a
+#'   See the \href{../articles/RLine.html}{Resistant Line article} for a
 #'   detailed breakdown of the resistant line technique.
 #'
 #' @examples

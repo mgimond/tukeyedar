@@ -1,6 +1,6 @@
 # Changelog
 
-## tukeyedar 0.6.0.9000
+## tukeyedar 0.7.0
 
 ### New features
 
@@ -102,7 +102,7 @@
 - Added a `raw_tick` argument to `eda_lm` that allows for the display of
   the raw (untransformed) variables on a transformed axis.
 - Minor changes to `eda_boxls`, `eda_unipow`, `eda_bipow`, `eda_pol`,
-  `eda_sym`, `eda_sl`, `eda_rline` and `eda_qq` to reflect the  
+  `eda_sym`, `eda_sl`, `eda_rline` and `eda_qq` to reflect the\
   new `base` argument in `eda_re` and changes to internal plotting
   functions.
 - Minor changes to the plot methods `plot.eda_rline` and

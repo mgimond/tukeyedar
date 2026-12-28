@@ -113,8 +113,8 @@ linear model).}
 
 \item{square}{Logical; whether to create a square plotting window.}
 
-\item{grey}{Numeric between \code{0-1}; controls grayscale background elements
-(\code{0 = black}, \code{1 = white}).}
+\item{grey}{Numeric between \code{0-1}; controls grayscale background
+elements (\code{0 = black}, \code{1 = white}).}
 
 \item{pch}{Integer; point symbol.}
 
@@ -143,10 +143,11 @@ with quantile shading.}
 
 \item{loe.col}{Loess smooth color.}
 
-\item{loess.d}{List; parameters for \code{loess.smooth}, e.g., \code{list(span = 0.7,
-degree = 1)}.}
+\item{loess.d}{List; parameters for \code{loess.smooth}, e.g.,
+\code{list(span = 0.7, degree = 1)}.}
 
-\item{stats}{Logical; if \code{TRUE}, displays model statistics (R², β, p-value).}
+\item{stats}{Logical; if \code{TRUE}, displays model statistics (\eqn{R^2},
+\eqn{\beta}, p-value).}
 
 \item{stat.size}{Text size for \code{stats} plot display.}
 

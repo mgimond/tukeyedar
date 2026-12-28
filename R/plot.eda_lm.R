@@ -5,8 +5,8 @@
 #'  Generate residuals vs fitted or residuals vs dependence plot from
 #'  an \code{eda_lm} class object.
 #'
-#'@param x Object of class \code{eda_lm}.
-#'@param plot Type of residuals plot. Choice between residuals-fit (\code{rf})
+#' @param x Object of class \code{eda_lm}.
+#' @param plot Type of residuals plot. Choice between residuals-fit (\code{rf})
 #'  and residuals-dependence (\code{rd}) plots.
 #' @param loe Logical; whether to plot loess smooth line.
 #' @param xlab X label for output plot.

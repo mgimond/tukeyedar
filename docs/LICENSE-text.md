@@ -1,4 +1,4 @@
 # License
 
-    YEAR: 2024
-    COPYRIGHT HOLDER: Manuel Gimond
+    YEAR: 2026
+    COPYRIGHT HOLDER: tukeyedar authors
