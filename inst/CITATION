@@ -1,11 +1,11 @@
-citHeader("tukeyedar: A package of Tukey inspired EDA functions")
+citHeader("To cite the tukeyedar package, please use:")
 
-citEntry(
-  entry    = "Misc",
-  title    = "tukeyedar: A package of Tukey inspired EDA functions",
+bibentry(
+  bibtype  = "Misc",
+  title    = "Tukey-Inspired Methods for Resistant and Visual Exploratory Data Analysis",
   author   = as.person("Manuel Gimond"),
   url      = "https://mgimond.github.io/tukeyedar/",
-  year     = "2024",
+  year     = "2026",
   textVersion = "text"
 
 )
